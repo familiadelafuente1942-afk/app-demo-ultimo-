@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera belfast-ventas.html (Motor de Ventas de Belfast) a partir de index.html.
-Misma app y mismas funciones de ventas, pero: base de datos propia (no se mezcla con NEXO),
+Misma app y mismas funciones de ventas, pero: base de datos propia (no se mezcla con Livella),
 solo el área Comercial, logo de Belfast, y búsqueda/mails pensados para el cliente de Belfast:
 estudios de arquitectura y desarrolladoras inmobiliarias.
 Correr de nuevo cada vez que cambie index.html:  python3 scripts/build-belfast.py"""
@@ -20,10 +20,10 @@ WEB_BELFAST = "https://belfastcm.contact-deploystudio.workers.dev"
 cambiar('const LINK_APP = "https://app-demo-ultimo.vercel.app/";', 'const LINK_APP = "' + WEB_BELFAST + '/obras";')
 cambiar('const linkP = LINK_APP + "?c=" + encodeURIComponent(p.id);', 'const linkP = LINK_APP;')
 cambiar('"Mirá cómo funciona la app: " + LINK_APP', '"Pueden ver nuestras obras en " + LINK_APP')
-cambiar('"Agrega al final del mail el link a la presentación de NEXO."', '"Agrega al final del mail el link a las obras en la web de Belfast."')
+cambiar('"Agrega al final del mail el link a la presentación de Livella."', '"Agrega al final del mail el link a las obras en la web de Belfast."')
 cambiar('const [adjuntarFolleto, setAdjuntarFolleto] = useState(true);', 'const [adjuntarFolleto, setAdjuntarFolleto] = useState(false);')
-cambiar('React.createElement("input", { type: "checkbox", checked: adjuntarFolleto, onChange: e => setAdjuntarFolleto(e.target.checked) }),\n          "Adjuntar el folleto de NEXO en PDF"),', 'null, null),')
-cambiar("placeholder: 'Ej: \"Mandales un mail de bienvenida presentando NEXO\"',", "placeholder: 'Ej: \"Presentá Belfast a los estudios de Nordelta para su próxima obra\"',")
+cambiar('React.createElement("input", { type: "checkbox", checked: adjuntarFolleto, onChange: e => setAdjuntarFolleto(e.target.checked) }),\n          "Adjuntar el folleto de Livella en PDF"),', 'null, null),')
+cambiar("placeholder: 'Ej: \"Mandales un mail de bienvenida presentando Livella\"',", "placeholder: 'Ej: \"Presentá Belfast a los estudios de Nordelta para su próxima obra\"',")
 cambiar('const BD_NOMBRE = "nexo";', 'const BD_NOMBRE = "belfast_ventas";')
 cambiar('];\nfunction paisPorId(id) {',
         '].filter(p => p.id === "ar" || p.id === "uy").map(p => ({ ...p, perfiles: p.perfiles.filter(x => x.id === "estudios" || x.id === "desarrolladores") }));\nfunction paisPorId(id) {')
@@ -33,7 +33,7 @@ cambiar('  activa: true\n}];\nfunction AreaMotor() {', '  activa: true\n}].filte
 cambiar('src: "motor.html", title: "Motor de marketing"', 'src: "belfast-motor.html", title: "Motor de Belfast"')
 cambiar('objetivo: "Conseguir, calificar y acompañar constructoras, estudios de arquitectura, desarrolladoras y gerenciadoras hasta convertirlas en clientes de la plataforma."',
         'objetivo: "Conseguir, calificar y acompañar estudios de arquitectura y desarrolladoras inmobiliarias hasta convertirlos en clientes de Belfast."')
-redactor_viejo = "Sos el redactor de NEXO, un sistema de gestión de obra para constructoras y estudios de arquitectura en "
+redactor_viejo = "Sos el redactor de Livella, un sistema de gestión de obra para constructoras y estudios de arquitectura en "
 redactor_nuevo = ("Sos el redactor comercial de Belfast Construction Management (@belfast_cm), constructora de alta gama con obras en Buenos Aires y Uruguay. "
                   "Belfast construye los proyectos que diseñan los estudios de arquitectura y que desarrollan las desarrolladoras inmobiliarias: ejecuta la obra con trabajo ordenado, "
                   "cuidado de la materialidad y respeto por la intención del proyecto. El mail va dirigido a un estudio o a una desarrolladora, para ofrecerle a Belfast como constructora de su próxima obra. "
@@ -42,7 +42,7 @@ cambiar(redactor_viejo, redactor_nuevo, veces=0)
 s = re.sub(r"<title>.*?</title>", "<title>Belfast Construction Management</title>", s, count=1, flags=re.S)
 
 
-# Asistente por prospecto: vende Belfast (la constructora), no el software NEXO.
+# Asistente por prospecto: vende Belfast (la constructora), no el software Livella.
 ini = s.index("  const PRODUCTO = `"); fin = s.index("`.trim();", ini)
 s = s[:ini] + """  const PRODUCTO = `
 EMPRESA: Belfast Construction Management (@belfast_cm). Constructora de alta gama con obras en Buenos Aires y Uruguay.
@@ -58,10 +58,10 @@ s = s.replace("- NUNCA prometas funciones que no estén en la descripción de ar
 s = s.replace("Cerrá pidiendo 20 minutos para mostrarle la demo.", "Cerrá pidiendo 20 minutos para mostrarle obras de Belfast.")
 s = s.replace("EN QUÉ ORDEN MOSTRAR LA DEMO (4 pasos con funciones reales)", "QUÉ OBRAS Y QUÉ ETAPAS MOSTRARLE (4 puntos)")
 s = s.replace("qué apps le corresponden por su rol", "cómo Belfast acompañaría su obra en cada etapa")
-s = s.replace('"Ej: \\"Mandales un mail de bienvenida presentando NEXO, corto y cordial\\""', '"Ej: \\"Presentá Belfast como constructora para su próxima obra, corto y cordial\\""')
-s = s.replace("'Ej: \"Mandales un mail de bienvenida presentando NEXO, corto y cordial\"'", "'Ej: \"Presentá Belfast como constructora para su próxima obra, corto y cordial\"'")
+s = s.replace('"Ej: \\"Mandales un mail de bienvenida presentando Livella, corto y cordial\\""', '"Ej: \\"Presentá Belfast como constructora para su próxima obra, corto y cordial\\""')
+s = s.replace("'Ej: \"Mandales un mail de bienvenida presentando Livella, corto y cordial\"'", "'Ej: \"Presentá Belfast como constructora para su próxima obra, corto y cordial\"'")
 s = s.replace('"🔗 Insertar link de la app"', '"🔗 Insertar link a las obras"')
-s = s.replace('"Respuesta de NEXO"', '"Respuesta de Belfast"')
+s = s.replace('"Respuesta de Livella"', '"Respuesta de Belfast"')
 s = s.replace('desc: "Precio, tiempo, \\"ya tengo Excel\\""', 'desc: "Precio, plazos, \\"ya tenemos constructora\\""')
 
 # Sin la ficha grande de "Director Comercial IA" arriba: se entra directo a las herramientas.
@@ -69,7 +69,7 @@ cambiar('  }))), contenido, /*#__PURE__*/React.createElement("div", {', '  }))),
 cambiar('''  const pendiente = estado === "pendiente";
   return /*#__PURE__*/React.createElement("div", null, ''', '''  const pendiente = estado === "pendiente";
   return /*#__PURE__*/React.createElement("div", { className: "ficha-agente" }, ''')
-# Traer de la base de NEXO (mismo navegador) los estudios y las desarrolladoras.
+# Traer de la base de Livella (mismo navegador) los estudios y las desarrolladoras.
 ini = s.index("  async function cargarEncontrados() {"); fin = s.index("  }", s.index('setAviso("No pude leer el archivo de contactos encontrados.")'))
 s = s[:ini] + """  async function cargarEncontrados() {
     try {
@@ -88,32 +88,32 @@ s = s[:ini] + """  async function cargarEncontrados() {
         const nuevos = sirve.filter(x => !ya.has(nombreClave(x.empresa)) && !(x.mail && mails.has(String(x.mail).toLowerCase()))).map((x, i) => ({ ...x, id: Date.now() + i, estado: "nuevo", historial: [] }));
         n = nuevos.length; return [...nuevos, ...prev];
       });
-      setTimeout(() => setAviso(n ? `Traje ${n} estudios y desarrolladoras de la base de NEXO` : "Ya estaban todos los estudios y desarrolladoras de NEXO."), 80);
-    } catch { setAviso("No pude leer la base de NEXO en este navegador."); }
+      setTimeout(() => setAviso(n ? `Traje ${n} estudios y desarrolladoras de la base de Livella` : "Ya estaban todos los estudios y desarrolladoras de Livella."), 80);
+    } catch { setAviso("No pude leer la base de Livella en este navegador."); }
 """ + s[fin:]
 # Desde Belfast todavía no se contactó a nadie: una sola vez, todo lo marcado "contactado" vuelve a "nuevo".
 cambiar('  async function cargarEncontrados() {', '  React.useEffect(() => { if (!prospectosAll.length) return; try { if (localStorage.getItem("bf_reset_contactos_1")) return; localStorage.setItem("bf_reset_contactos_1", "1"); } catch (e) { return; } setProspectos(prev => prev.map(p => p.estado === "contactado" ? { ...p, estado: "nuevo", fechaUltimoContacto: null, historial: [] } : p)); }, [prospectosAll.length]);\n  async function cargarEncontrados() {')
 cambiar('  async function cargarEncontrados() {', '  React.useEffect(() => { if (prospectosAll.length === 0) { const t = setTimeout(() => { try { if (!localStorage.getItem("bf_base_cargada")) { localStorage.setItem("bf_base_cargada", "1"); cargarEncontrados(); } } catch (e) {} }, 1500); return () => clearTimeout(t); } }, []);\n  async function cargarEncontrados() {')
-cambiar('}, "Cargar contactos encontrados por Claude"),', '}, "Traer estudios y desarrolladoras de NEXO"),')
+cambiar('}, "Cargar contactos encontrados por Claude"),', '}, "Traer estudios y desarrolladoras de Livella"),')
 
 cambiar('  const [perfs, setPerfs] = useState(["estudios", "constructoras"]);', '  const [perfs, setPerfs] = useState(["estudios", "desarrolladores"]);')
 
 # Todo lo que la app de Belfast le pide al motor va marcado como Belfast (el servidor frena los mails hasta tener info@belfastcm.com).
 s = s.replace('"/api/motor?accion=enviar_mail"', '"/api/motor?accion=enviar_mail&marca=belfast"')
-# Belfast sincroniza su propia base (separada de la de NEXO) entre PC, iPad e iPhone.
+# Belfast sincroniza su propia base (separada de la de Livella) entre PC, iPad e iPhone.
 
 s = s.replace('"Las métricas de correos, respuestas y reuniones necesitan el motor de agentes y el envío de correo. Lo que ves abajo son las herramientas que ya funcionan."', '""')
 
 extra = r'''
 __TEMA__
 <script>
-// Hasta que Belfast tenga su propia casilla configurada, no se manda nada desde la cuenta de NEXO.
+// Hasta que Belfast tenga su propia casilla configurada, no se manda nada desde la cuenta de Livella.
 (function(){ var f0 = window.fetch; window.fetch = function(u, o){ if (/\/functions\/v1\/enviar-mail|accion=enviar_mail/.test(String(u && u.url || u))) return Promise.resolve(new Response(JSON.stringify({ error: "El mail de Belfast todavía no está configurado. No se mandó nada." }), { status: 409, headers: { "Content-Type": "application/json" } })); return f0.apply(this, arguments); }; })();
 window.ROLES_VENTAS = [["todos","Todos"],["estudio","Estudios de arquitectura"],["desarrollador","Desarrolladoras inmobiliarias"]];
 (function(){
   // Solo el área Comercial
   function marca(){
-    document.querySelectorAll('img[alt="NEXO"]').forEach(function(im){ if(im.dataset.bf) return; im.dataset.bf="1"; im.src="belfast-logo.png"; im.alt="Belfast"; im.classList.add("logo-belfast"); });
+    document.querySelectorAll('img[alt="Livella"]').forEach(function(im){ if(im.dataset.bf) return; im.dataset.bf="1"; im.src="belfast-logo.png"; im.alt="Belfast"; im.classList.add("logo-belfast"); });
     document.querySelectorAll("button,span,div").forEach(function(el){
       if(el.children.length===0){ var t=el.textContent;
         if(t==="Centro de Operaciones IA") el.textContent="Belfast · Motor de Ventas";
@@ -123,7 +123,7 @@ window.ROLES_VENTAS = [["todos","Todos"],["estudio","Estudios de arquitectura"],
     });
   }
   function abrir(){ try { if (typeof abrirVentas==="function") abrirVentas(); } catch(e){} marca(); }
-  // Tocar el logo abre / cierra el panel de ventas (como en NEXO).
+  // Tocar el logo abre / cierra el panel de ventas (como en Livella).
   document.addEventListener("click", function(e){ var v = document.getElementById("bf-visor"); if (!v) return; var a = e.target && e.target.closest && e.target.closest(".bf-ob"); if (a) { e.preventDefault(); var todas = [].slice.call(document.querySelectorAll(".bf-ob")); window.__bfVer(todas.indexOf(a)); return; } if (v.hidden) return; if (e.target.closest && e.target.closest(".bf-vis-ant")) { window.__bfVer(window.__bfI - 1); return; } if (e.target.closest && e.target.closest(".bf-vis-sig")) { window.__bfVer(window.__bfI + 1); return; } if (e.target === v || (e.target.closest && e.target.closest(".bf-vis-x"))) v.hidden = true; });
   window.__bfI = 0;
   window.__bfVer = function(i){ var v = document.getElementById("bf-visor"), todas = document.querySelectorAll(".bf-ob"); if (!v || !todas.length) return; i = (i + todas.length) % todas.length; window.__bfI = i; var a = todas[i], sp = a.querySelector("span"); v.querySelector("img").src = a.getAttribute("href"); v.querySelector(".bf-vis-t").textContent = (sp ? sp.textContent : "") + "  ·  " + (i + 1) + " / " + todas.length; v.hidden = false; };
@@ -164,11 +164,11 @@ window.ROLES_VENTAS = [["todos","Todos"],["estudio","Estudios de arquitectura"],
 '''
 extra = extra.replace("__TEMA__", "")
 TEMA = (raiz / "scripts" / "belfast-tema.html").read_text(encoding="utf-8")
-# Textos propios de Belfast para el selector de idiomas (se suman al diccionario de NEXO).
+# Textos propios de Belfast para el selector de idiomas (se suman al diccionario de Livella).
 TEMA += "<script>window.DICC_N3=Object.assign(window.DICC_N3||{}," + (raiz / "scripts" / "belfast-dicc.json").read_text(encoding="utf-8") + ");</script>"
 cambiar('<div id="vista-ventas"><div id="root-ventas"></div></div>', '<div id="vista-ventas">' + (raiz / "scripts" / "belfast-portada.html").read_text(encoding="utf-8") + '<div id="root-ventas"></div></div>')
 cambiar("</head>", '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">' + TEMA + '<style>body.en-ventas #barra-volver{display:none!important} html,body{background:#282627}</style></head>')
-# Guía de ventas propia de Belfast (constructora), en lugar de la de NEXO (software).
+# Guía de ventas propia de Belfast (constructora), en lugar de la de Livella (software).
 import re as _re, json as _json
 _g = _json.loads((raiz / "scripts" / "belfast-guia.json").read_text(encoding="utf-8"))
 _m = _re.search(r"function GuiaVentas\(\) \{\n  const bloques = \[.*?\];\n  return", s, _re.S)
@@ -182,7 +182,7 @@ s = s.replace(_t, '["guia", "Guía de ventas"], ["guiamotor", "Guía del motor"]
 _v = 'vista === "guia" && /*#__PURE__*/React.createElement(GuiaVentas, null)'
 assert _v in s
 s = s.replace(_v, _v + ', vista === "guiamotor" && /*#__PURE__*/React.createElement(GuiaVentas, { bloques: GUIA_MOTOR })', 1)
-# Que el primer pantallazo ya sea Belfast (sin mostrar la portada de NEXO mientras carga).
+# Que el primer pantallazo ya sea Belfast (sin mostrar la portada de Livella mientras carga).
 cambiar('<body class="no-js">', '<body class="no-js en-ventas con-motor">')
 i = s.rfind("</body>")
 s = s[:i] + extra + s[i:]
@@ -192,7 +192,7 @@ for a, b in [("#B0894F", "#9C8700"), ("#E3BE78", "#D4B800"), ("#9A6B1E", "#6F610
 s = s.replace('"#0E1520"', '"#1C1B1B"').replace("background:#0E1520", "background:#1C1B1B")
 (raiz / "belfast-ventas.html").write_text(s, encoding="utf-8")
 
-# Motor de Belfast: el mismo motor de NEXO, con sus datos aparte (marca=belfast) y sin envíos hasta tener su casilla.
+# Motor de Belfast: el mismo motor de Livella, con sus datos aparte (marca=belfast) y sin envíos hasta tener su casilla.
 m = (raiz / "motor.html").read_text(encoding="utf-8")
 def mrep(a, b):
     global m

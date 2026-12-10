@@ -18,7 +18,7 @@ Solo index.html. Confirmá el nombre exacto antes de subir.
 
 CÓMO PROBAR:
 Comercial → ✉ Campaña → mandate un mail de prueba a vos mismo con
-el checkbox "Adjuntar el folleto de NEXO en PDF" tildado → revisá
+el checkbox "Adjuntar el folleto de Livella en PDF" tildado → revisá
 que esta vez el PDF sí venga adjunto.
 
 VERIFICADO ANTES DE ENTREGAR:

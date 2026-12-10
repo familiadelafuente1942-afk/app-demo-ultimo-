@@ -59,14 +59,14 @@ function linkBaja(email, secreto) {
 }
 
 const TEXTO_BAJA = {
-  es: "Si no querés recibir más mensajes de NEXO, podés darte de baja acá:",
-  pt: "Se não quiser mais receber mensagens do NEXO, você pode cancelar aqui:",
-  en: "If you do not want to receive more messages from NEXO, you can unsubscribe here:"
+  es: "Si no querés recibir más mensajes de Livella, podés darte de baja acá:",
+  pt: "Se não quiser mais receber mensagens do Livella, você pode cancelar aqui:",
+  en: "If you do not want to receive more messages from Livella, you can unsubscribe here:"
 };
 
 function cuerpoConBaja(cuerpo, idioma, email, secreto) {
   let t = TEXTO_BAJA[idioma] || TEXTO_BAJA.es;
-  if (marcaActual() === "belfast") t = t.replace(/NEXO/g, "Belfast");
+  if (marcaActual() === "belfast") t = t.replace(/Livella/g, "Belfast");
   return String(cuerpo).trim() + "\n\n—\n" + t + "\n" + linkBaja(email, secreto);
 }
 
@@ -194,7 +194,7 @@ async function claude(prompt, opts) {
 
 // ───────────────────────── contexto de marca ─────────────────────────
 
-const MARCA = `NEXO es una plataforma de gestión para constructoras, estudios de arquitectura y propietarios en Latinoamérica.
+const MARCA = `Livella es una plataforma de gestión para constructoras, estudios de arquitectura y propietarios en Latinoamérica.
 Qué hace de verdad: cronograma con ruta crítica y costo del atraso; pedidos de materiales atados a la tarea que los necesita; avisos cuando una definición o un pedido crítico se está venciendo (también al cliente); avances, bitácora de obra, certificados e informes semanales; cuatro apps que comparten el mismo dato (constructora, estudio, contratista, propietario); asistente de IA que lee los datos de la obra.
 Mensaje central: "El trabajo no se atrasa en la obra. Se atrasa en la gestión." Dato citable con fuente: según el Work Trend Index 2023 de Microsoft, el 57% del tiempo de trabajo se va en comunicarse (reuniones, mails y chats) y el 43% en crear.
 Demo pública: https://app-demo-ultimo.vercel.app
@@ -428,7 +428,7 @@ async function accionGenerarMails(actor, b) {
     const idioma = p.idioma || idiomaPorPais(p.pais);
     const prompt = marcaActual() === "belfast"
       ? `${textoMarca()}\n\nEscribí un mail frío corto (90 a 140 palabras) a ${p.empresa} (${p.rubro || "estudio de arquitectura"}, ${p.ciudad || ""}, ${p.pais}), en español rioplatense. Es un contacto de empresa, no una persona: saludá a la empresa. Presentá a Belfast como la constructora que construye los proyectos de estudios y desarrolladoras cuidando la intención de cada proyecto, invitá a ver las obras en ${WEB_BELFAST}/obras y pedí una reunión breve para conocer sus próximos proyectos. Sin cifras, obras ni clientes inventados. NO agregues firma con datos inventados ni link de baja (se agrega solo). Cerrá con "Equipo Belfast".\nRespondé SOLO con un JSON: {"asunto":"...","cuerpo":"..."}`
-      : `${textoMarca()}\n\nEscribí un mail frío corto (90 a 140 palabras) a ${p.empresa} (${p.rubro || "constructora"}, ${p.ciudad || ""}, ${p.pais}), en ${idioma === "pt" ? "portugués de Brasil" : "español neutro rioplatense"}. Es un contacto de empresa, no una persona: saludá a la empresa. Contá UNA idea concreta de cómo NEXO evita atrasos (pedidos atados a tareas y avisos de definiciones que se vencen), mencioná la demo y pedí 15 minutos o que prueben la demo. Sin exagerar, sin cifras inventadas, sin prometer ahorros. NO agregues firma con datos inventados ni link de baja (se agrega solo). Cerrá con "Equipo NEXO".\nRespondé SOLO con un JSON: {"asunto":"...","cuerpo":"..."}`;
+      : `${textoMarca()}\n\nEscribí un mail frío corto (90 a 140 palabras) a ${p.empresa} (${p.rubro || "constructora"}, ${p.ciudad || ""}, ${p.pais}), en ${idioma === "pt" ? "portugués de Brasil" : "español neutro rioplatense"}. Es un contacto de empresa, no una persona: saludá a la empresa. Contá UNA idea concreta de cómo Livella evita atrasos (pedidos atados a tareas y avisos de definiciones que se vencen), mencioná la demo y pedí 15 minutos o que prueben la demo. Sin exagerar, sin cifras inventadas, sin prometer ahorros. NO agregues firma con datos inventados ni link de baja (se agrega solo). Cerrá con "Equipo Livella".\nRespondé SOLO con un JSON: {"asunto":"...","cuerpo":"..."}`;
     try {
       const j = limpiarJSON(await claude(prompt, { max: 900 }));
       if (!j.asunto || !j.cuerpo || !textoSeguro(j.asunto + " " + j.cuerpo)) continue;
@@ -472,7 +472,7 @@ async function accionCambiarEstado(actor, ids, estado) {
   return { cambiados: (r || []).length };
 }
 
-// Envío directo desde la app (campaña, prospecto, respuesta): sale de la casilla de NEXO (GMAIL_USER) por Gmail.
+// Envío directo desde la app (campaña, prospecto, respuesta): sale de la casilla de Livella (GMAIL_USER) por Gmail.
 async function accionEnviarMail(actor, b) {
   if (marcaActual() === "belfast") throw Object.assign(new Error("Los mails de Belfast quedan frenados hasta configurar info@belfastcm.com."), { status: 409 });
   if (actor === "abierto") {
@@ -489,18 +489,18 @@ async function accionEnviarMail(actor, b) {
   const secreto = process.env.BAJA_SECRET || process.env.CRON_SECRET || "";
   let html = String(b.html);
   if (secreto) html += '<p style="font-size:11px;color:#888;margin-top:18px">' + TEXTO_BAJA.es + ' <a href="' + linkBaja(to, secreto) + '">dar de baja</a></p>';
-  const msg = { from: "NEXO <" + user + ">", to, subject: String(b.subject).slice(0, 200), html, replyTo: user };
+  const msg = { from: "Livella <" + user + ">", to, subject: String(b.subject).slice(0, 200), html, replyTo: user };
   if (secreto) msg.headers = { "List-Unsubscribe": "<" + linkBaja(to, secreto) + ">" };
   if (b.adjuntoUrl && /^https:\/\/agcmhrbxqtibrtmhwrrx\.supabase\.co\/storage\/v1\/object\/public\//.test(String(b.adjuntoUrl))) {
     msg.attachments = [{ filename: String(b.adjuntoNombre || "adjunto.pdf").slice(0, 80), path: String(b.adjuntoUrl) }];
   }
   if (!pass) {
-    // Sin la contraseña de Gmail: sale por el servicio de envíos (Resend) como "NEXO" y las respuestas vuelven a la casilla de NEXO.
+    // Sin la contraseña de Gmail: sale por el servicio de envíos (Resend) como "Livella" y las respuestas vuelven a la casilla de Livella.
     const st = ctx.getStore();
     const r = await fetch(SUPA_URL + "/functions/v1/enviar-mail", {
       method: "POST",
       headers: { Authorization: "Bearer " + (st && st.token || ""), apikey: SUPA_ANON, "Content-Type": "application/json" },
-      body: JSON.stringify({ to, from: "NEXO <nexo@nexorarq.com>", subject: msg.subject, html, replyTo: user || "nexoentorno@gmail.com", adjuntoUrl: msg.attachments ? b.adjuntoUrl : undefined, adjuntoNombre: msg.attachments ? msg.attachments[0].filename : undefined })
+      body: JSON.stringify({ to, from: "Livella <nexo@nexorarq.com>", subject: msg.subject, html, replyTo: user || "nexoentorno@gmail.com", adjuntoUrl: msg.attachments ? b.adjuntoUrl : undefined, adjuntoNombre: msg.attachments ? msg.attachments[0].filename : undefined })
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || d.error) throw Object.assign(new Error("No se pudo mandar: " + JSON.stringify(d.error || d).slice(0, 160)), { status: 502 });
@@ -545,7 +545,7 @@ async function enviarTanda(actor, presupuestoMs) {
     try {
       const cuerpo = cuerpoConBaja(it.cuerpo, it.idioma, dest, secreto);
       await tr.sendMail({
-        from: (cfg.remitente ? cfg.remitente + " <" + user + ">" : user), to: dest, subject: it.asunto || "NEXO", text: cuerpo,
+        from: (cfg.remitente ? cfg.remitente + " <" + user + ">" : user), to: dest, subject: it.asunto || "Livella", text: cuerpo,
         headers: { "List-Unsubscribe": "<" + linkBaja(dest, secreto) + ">" }
       });
       await db("mkt_cola?id=eq." + it.id, { method: "PATCH", body: { estado: "enviado", enviado_en: new Date().toISOString() }, prefer: "return=minimal" });

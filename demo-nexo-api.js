@@ -1,4 +1,4 @@
-/* DEMO NEXO 2 · servidor simulado para Contratistas, Compras y pedidos de cotización.
+/* DEMO Livella 2 · servidor simulado para Contratistas, Compras y pedidos de cotización.
    Guarda todo en este navegador (localStorage) para que la app, la página del contratista
    y la página donde cotiza el proveedor compartan los mismos datos de prueba. */
 (function(){

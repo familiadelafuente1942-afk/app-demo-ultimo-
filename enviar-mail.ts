@@ -6,7 +6,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
-const REMITENTE_POR_DEFECTO = "NEXO <sebas@nexorarq.com>";
+const REMITENTE_POR_DEFECTO = "Livella <sebas@nexorarq.com>";
 const RESPONDER_A_POR_DEFECTO = "nexoentorno@gmail.com";
 const DOMINIOS_REMITENTE = ["nexorarq.com", "belfastcm.com"];
 

@@ -5,7 +5,7 @@ QUÉ HACE:
 Dentro de Centro de Operaciones → pestaña Operaciones, ahora hay
 una pantalla real con dos secciones:
 
-- CLIENTES: lista de los clientes de NEXO que ya pagan, con plan,
+- CLIENTES: lista de los clientes de Livella que ya pagan, con plan,
   checklist de onboarding (Obra / Usuarios / Capacitación — tres
   botones que tildás con un toque), fecha del último uso (con un
   link "marcar uso hoy"), y estado (onboarding / activo / en_riesgo
