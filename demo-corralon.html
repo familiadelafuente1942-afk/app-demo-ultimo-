@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-/* Sistema visual de las apps NEXO (contratista / propietario / estudio): fondo #0d0d0f, tarjetas #111214, borde #232227, texto #F2F0EB, dorado #B0894F, títulos en Fraunces.
+/* Sistema visual de las apps Livella (contratista / propietario / estudio): fondo #0d0d0f, tarjetas #111214, borde #232227, texto #F2F0EB, dorado #B0894F, títulos en Fraunces.
    Celular: barra inferior y una columna. iPad y PC: riel lateral y tarjetas en varias columnas. */
 :root{color-scheme:dark;
   --bg:#0d0d0f; --card:#111214; --card2:#17181b; --line:#232227; --line2:#2e2d33; --ink:#F2F0EB;
@@ -401,7 +401,7 @@ function viewGeneral(){
 
   const g=D.gestion;
   h+='<div class="sec">Cómo se calcula el costo</div><div class="card"><div class="note">Los valores salen de Gestión de obra, así el costo es el mismo en todas las apps: <b>'+money(g.costoPersona||0)+'</b> por persona por día, <b>'+(g.dotacion||0)+'</b> personas de dotación, <b>'+money(g.fijosVV||0)+'</b> de costos fijos de '+nm.emp+' por día y <b>'+money(g.ggBelfast||0)+'</b> de '+nm.cli+' por día. Se cambian allá una sola vez.</div></div>';
-  h+='<div class="foot">NEXO no guarda precios de materiales ni pagos. Solo mide cuánto cuesta que un pedido llegue tarde, incompleto o mal armado.</div>';
+  h+='<div class="foot">Livella no guarda precios de materiales ni pagos. Solo mide cuánto cuesta que un pedido llegue tarde, incompleto o mal armado.</div>';
   return h;
 }
 
@@ -461,7 +461,7 @@ function render(){
   const t=TITLES[S.tab],nm=nombres(),body=S.tab==='corralon'?viewCorralon():S.tab==='exp'?viewExp():viewGeneral();
   const nc=sinPlan().length+enCorralon().length,ne=enExp().length;
   const sub=t[1]+' · '+(D.cfg.empresa||'Constructora');
-  let h='<div class="shell"><nav><div class="brand"><div class="mono">C</div><div><b>Corralón Norte</b><small>NEXO · Proveedores</small></div></div>';
+  let h='<div class="shell"><nav><div class="brand"><div class="mono">C</div><div><b>Corralón Norte</b><small>Livella · Proveedores</small></div></div>';
   h+=[['corralon','Corralón','corralon',nc],['exp','Expedición','exp',ne],['gen','General','gen',0]].map(x=>'<button class="'+(S.tab===x[0]?'on':'')+'" data-act="tab" data-t="'+x[0]+'">'+ico(x[2])+'<span>'+x[1]+'</span>'+(x[3]?'<span class="badge">'+x[3]+'</span>':'')+'</button>').join('')+'</nav>';
   h+='<div class="content"><div class="hero"><div class="mono">C</div><div class="eyebrow">Corralón Norte</div><h1>'+t[0]+'</h1><p>'+sub+'</p>'+(D.real?'<span class="demo ok">Datos de las apps</span>':'<span class="demo">Demo · datos de ejemplo</span>')+'</div><main>'+body+'</main></div></div>';
   if(S.sheet)h+=sheetHTML();

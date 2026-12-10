@@ -1,4 +1,4 @@
-/* NEXO demo · motor de idioma (español base, inglés, portugués)
+/* Livella demo · motor de idioma (español base, inglés, portugués)
    Traduce los nodos de texto y los atributos visibles. La app se redibuja sola,
    así que un observador vuelve a traducir lo nuevo. El idioma lo manda la página
    de presentación (localStorage "idioma" o mensaje {idioma}) o ?lang=en|pt. */
@@ -174,7 +174,7 @@
     if (l !== 'es' && !IDX.hasOwnProperty(l)) l = 'es';
     lang = l;
     document.documentElement.lang = l;
-    try { document.title = lang === 'es' ? 'NEXO' : 'NEXO'; } catch (e) { }
+    try { document.title = lang === 'es' ? 'Livella' : 'Livella'; } catch (e) { }
     run(document.body);
   }
   window.demoIdioma = setLang;

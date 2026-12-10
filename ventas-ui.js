@@ -1,4 +1,4 @@
-/* Botón claro/oscuro de la app de ventas (NEXO y Belfast, cada una recuerda el suyo). */
+/* Botón claro/oscuro de la app de ventas (Livella y Belfast, cada una recuerda el suyo). */
 (function(){
   var K = /belfast/.test(location.pathname) ? "bf_ui_tema" : "nexo_ui_tema";
   function leer(){ try { return localStorage.getItem(K) === "claro" ? "claro" : "oscuro"; } catch(e){ return "oscuro"; } }
