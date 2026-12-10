@@ -566,8 +566,8 @@ body.en-demo #portada,body.en-entorno #portada,body.en-ventas #portada{ display:
 #portada .pt-nav{ position:relative; }
 #portada .pt-links{ margin-left:auto; }
 #portada .pt-brand{ position:absolute; left:22%; top:58%; transform:translateY(-50%); }
-#portada .pt-brand img{ height:72px; width:72px; object-fit:cover; border-radius:8px; display:block; box-shadow:0 4px 16px rgba(0,0,0,.45); }
-@media (max-width:900px){ #portada .pt-brand{ position:static; transform:none; } #portada .pt-brand img{ height:56px; width:56px; } }
+#portada .pt-brand img{ height:72px; width:auto; object-fit:contain; border-radius:8px; display:block; box-shadow:0 4px 16px rgba(0,0,0,.45); }
+@media (max-width:900px){ #portada .pt-brand{ position:static; transform:none; } #portada .pt-brand img{ height:52px; width:auto; } }
 body:not(.con-motor) .btn-motor, body:not(.con-motor) #ir-ventas, body:not(.con-motor) #vb-ventas, body:not(.con-motor) [onclick="abrirVentas()"]{ display:none !important; }
 body.en-ventas.con-portada, body.en-demo.con-portada, body.en-entorno.con-portada{ overflow:auto !important; height:auto !important; }
 html:has(body.en-ventas), html:has(body.en-demo), html:has(body.en-entorno){ overflow:auto !important; height:auto !important; }
@@ -784,7 +784,7 @@ header{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 42
     <div class="pt-velo2"></div>
     <div class="pt-wrap">
       <nav class="pt-nav">
-        <div class="pt-brand"><img src="logo-livella-icon.png?v=l2" alt="Livella"></div>
+        <div class="pt-brand"><img src="logo-livella.png?v=l2" alt="Livella"></div>
         <div class="pt-links"><a onclick="cerrarPortada('flujo')">Cómo funciona</a><a onclick="cerrarPortada('modulos')">Para quién</a><a onclick="abrirDemo()">Probar demo</a><span class="idiomas pt-idiomas"><button data-idioma="es" onclick="cambiarIdioma('es')">ES</button><button data-idioma="en" onclick="cambiarIdioma('en')">EN</button><button data-idioma="pt" onclick="cambiarIdioma('pt')">PT</button></span></div>
       </nav>
     </div>
